@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortnite: Grammar Quest! — Spotlight 9</title>
+<style>
+@import url('https://fontsource.com/nunito/400.css');
+@import url('https://fontsource.com/nunito/600.css');
+@import url('https://fontsource.com/nunito/700.css');
+@import url('https://fontsource.com/nunito/800.css');
+:root{--primary:#a855f7;--primary-dark:#7c3aed;--accent:#06b6d4;--accent-light:#22d3ee;--success:#22c55e;--success-dark:#16a34a;--error:#ef4444;--blue:#3b82f6;--blue-dark:#2563eb;--text:#1e1b4b;--text-light:#6b7280;--shadow:0 8px 32px rgba(168,85,247,0.2);--shadow-sm:0 4px 16px rgba(0,0,0,0.1);--radius:20px;--radius-sm:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;font-size:18px}
+.global-bg{position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:-2}
+.global-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:linear-gradient(135deg,rgba(168,85,247,0.3) 0%,rgba(6,182,212,0.25) 50%,rgba(59,130,246,0.3) 100%);z-index:-1}
+.floating-decorations{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.float-item{position:absolute;font-size:2rem;opacity:0.10;animation:floatAround 22s infinite linear}
+@keyframes floatAround{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:0.10}90%{opacity:0.10}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;padding:20px;overflow-y:auto}
+.screen.active{display:flex;flex-direction:column;align-items:center}
+#startScreen{padding:0;overflow:hidden}
+.start-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.start-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(168,85,247,0.2) 0%,rgba(6,182,212,0.15) 50%,rgba(20,20,60,0.70) 100%);z-index:1}
+.start-content{position:relative;z-index:2;text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;max-width:700px;width:100%}
+.start-mascot{width:180px;height:180px;border-radius:50%;object-fit:contain;border:5px solid #a78bfa;box-shadow:0 8px 32px rgba(168,85,247,0.4);margin-bottom:15px;animation:bounce 2s infinite;background:transparent}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.start-title{font-size:clamp(1.8rem,6vw,3.2rem);font-weight:800;color:#a78bfa;text-shadow:0 0 20px rgba(167,139,250,0.5),0 4px 16px rgba(0,0,0,0.5);margin-bottom:8px;line-height:1.15}
+.start-title .hero-name{color:#22d3ee;text-shadow:0 0 20px rgba(34,211,238,0.6)}
+.start-subtitle{font-size:clamp(0.95rem,3vw,1.2rem);color:rgba(255,255,255,0.9);margin-bottom:22px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.start-alex-speech{background:rgba(255,255,255,0.95);padding:10px 24px;border-radius:20px;margin-bottom:25px;font-weight:700;color:var(--primary);font-size:1.1rem;box-shadow:0 4px 20px rgba(0,0,0,0.15);animation:fadeInUp 1s ease 0.5s both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.start-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border:none;padding:20px 50px;font-size:1.5rem;font-weight:800;border-radius:60px;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 8px 32px rgba(168,85,247,0.4);transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;animation:fadeInUp 1s ease 0.8s both}
+.start-btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 40px rgba(168,85,247,0.5)}
+.start-btn:active{transform:translateY(0) scale(0.98)}
+.start-footer{position:relative;z-index:2;margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeInUp 1s ease 1.2s both}
+.grammar-bubble{background:rgba(255,255,255,0.9);padding:8px 16px;border-radius:20px;font-size:0.85rem;font-weight:700;color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.grammar-bubble.green{color:#22c55e}.grammar-bubble.blue{color:#3b82f6}.grammar-bubble.red{color:#ef4444}
+#mapScreen{padding:20px;justify-content:flex-start}
+.map-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:800px;padding-bottom:40px}
+.map-header{text-align:center;margin-bottom:12px;width:100%}
+.map-title{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;color:#a78bfa;text-shadow:0 0 10px rgba(167,139,250,0.4);margin-bottom:4px}
+.map-subtitle{color:rgba(255,255,255,0.8);font-size:1rem}
+.map-illustration{width:100%;max-width:600px;border-radius:var(--radius);margin:8px auto 12px;box-shadow:0 8px 32px rgba(168,85,247,0.3);border:4px solid rgba(167,139,250,0.5);display:block;height:auto;max-height:280px;object-fit:contain;background:rgba(255,255,255,0.1)}
+.progress-bar-container{width:100%;max-width:500px;height:16px;background:rgba(255,255,255,0.15);border-radius:10px;margin:10px auto;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,0.2);border:2px solid rgba(167,139,250,0.3)}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--success),var(--primary));border-radius:10px;transition:width 0.5s ease;width:0%}
+.progress-text{font-size:0.9rem;color:rgba(255,255,255,0.7);font-weight:600}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;width:100%;margin:10px 0 20px}
+.module-card{background:rgba(255,255,255,0.92);border-radius:var(--radius-sm);padding:16px 10px;text-align:center;cursor:pointer;transition:all 0.3s;box-shadow:var(--shadow-sm);border:3px solid transparent;position:relative;overflow:hidden}
+.module-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.module-card.completed{border-color:var(--success)}
+.module-icon{font-size:2rem;margin-bottom:6px}
+.module-name{font-size:0.75rem;font-weight:700;color:var(--text);line-height:1.2}
+.module-badge{position:absolute;top:6px;right:6px;font-size:1rem}
+.module-topic{font-size:0.6rem;color:var(--text-light);margin-top:4px;font-weight:600}
+#gameScreen{padding:12px;justify-content:flex-start}
+.game-content{position:relative;z-index:1;width:100%;max-width:750px;display:flex;flex-direction:column;align-items:center;padding-bottom:40px}
+.game-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px}
+.back-btn{background:rgba(255,255,255,0.9);border:2px solid var(--primary);color:var(--primary);padding:8px 20px;border-radius:30px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.95rem;transition:all 0.3s;box-shadow:var(--shadow-sm)}
+.back-btn:hover{background:var(--primary);color:white}
+.score-display{display:flex;gap:12px;align-items:center}
+.score-item{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.9);padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.95rem;box-shadow:var(--shadow-sm)}
+.game-area{width:100%}
+.module-game-header{text-align:center;margin-bottom:10px}
+.module-game-header h3{font-size:1.1rem;color:#a78bfa;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.module-game-header .topic-label{font-size:0.85rem;color:rgba(255,255,255,0.7);font-weight:600}
+.mascot-area{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.mascot-img{width:60px;height:60px;border-radius:50%;object-fit:contain;border:3px solid var(--primary);flex-shrink:0;background:transparent;box-shadow:var(--shadow-sm)}
+.speech-bubble{background:rgba(255,255,255,0.95);padding:12px 18px;border-radius:18px;border-top-left-radius:4px;box-shadow:var(--shadow-sm);position:relative;max-width:calc(100% - 80px)}
+.speech-bubble::before{content:'';position:absolute;left:-12px;top:14px;border:6px solid transparent;border-right-color:rgba(255,255,255,0.95)}
+.speech-text{font-weight:700;color:var(--primary);font-size:0.95rem;line-height:1.4}
+.speech-translation{font-size:0.82rem;color:var(--text-light);margin-top:3px}
+.question-card{background:#fef3c7;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;border:4px solid var(--primary);min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.question-card-body{padding:35px 30px;text-align:center;width:100%}
+.question-type{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.95rem;font-weight:700;color:white;margin-bottom:18px}
+.type-quiz{background:var(--blue)}.type-build{background:var(--primary);color:var(--text)}.type-can{background:#8b5cf6}.type-there{background:#f97316}.type-prep{background:#06b6d4}.type-modals{background:#7c3aed}.type-imperative{background:#ec4899}.type-article{background:#14b8a6}.type-vs{background:#6366f1}.type-quantifiers{background:#f43f5e}.type-past{background:#84cc16}.type-future{background:#0ea5e9}
+.question-text{font-size:clamp(1.5rem,4vw,1.85rem);font-weight:800;color:var(--text);margin-bottom:22px;line-height:1.5;letter-spacing:0.3px}
+.question-text .blank{display:inline-block;min-width:100px;border-bottom:4px solid var(--primary);margin:0 6px;color:var(--primary);font-weight:800}
+.options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;max-width:550px;margin:0 auto}
+.option-btn{background:rgba(255,255,255,0.9);border:3px solid #d4a030;padding:18px 20px;border-radius:var(--radius-sm);font-size:1.3rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;color:var(--text);letter-spacing:0.5px}
+.option-btn:hover{border-color:var(--blue);background:rgba(37,99,235,0.08);transform:scale(1.05)}
+.option-btn.correct{border-color:var(--success);background:rgba(34,197,94,0.15);color:var(--success-dark)}
+.option-btn.wrong{border-color:var(--error);background:rgba(239,68,68,0.1);color:var(--error)}
+.option-btn.disabled{pointer-events:none;opacity:0.6}
+.build-area{min-height:80px;background:rgba(255,255,255,0.6);border:4px dashed #d4a030;border-radius:var(--radius-sm);padding:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:18px}
+.build-area-label{color:#b8860b;font-style:italic;font-size:1.1rem}
+.word-bank{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.word-chip{background:rgba(255,255,255,0.9);border:3px solid var(--blue);padding:14px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;font-size:1.35rem;transition:all 0.2s;user-select:none;letter-spacing:0.5px}
+.word-chip:hover{background:rgba(37,99,235,0.1);transform:scale(1.08)}
+.word-chip.used{opacity:0.3;pointer-events:none}
+.build-sentence .word-chip{background:var(--blue);color:white;border-color:var(--blue-dark)}
+.build-sentence .word-chip:hover{background:var(--error);border-color:var(--error);opacity:1}
+.sentence-structure-hint{text-align:center;margin-bottom:16px;font-size:1.05rem;color:var(--text-light);font-weight:600}
+.structure-tag{display:inline-block;background:rgba(37,99,235,0.1);color:var(--blue);padding:5px 14px;border-radius:12px;margin:0 4px;font-weight:700;font-size:1rem}
+.can-image{font-size:4.5rem;margin-bottom:14px}
+.feedback{text-align:center;padding:18px 22px;border-radius:var(--radius-sm);margin-top:18px;font-weight:700;display:none;animation:fadeIn 0.3s;font-size:1.1rem}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.feedback.show{display:block}
+.feedback.success{background:rgba(34,197,94,0.15);color:var(--success-dark);border:3px solid var(--success)}
+.feedback.error{background:rgba(239,68,68,0.1);color:var(--error);border:3px solid var(--error)}
+.feedback .rule-card{background:rgba(255,255,255,0.85);padding:14px 18px;border-radius:12px;margin-top:14px;font-size:1.05rem;font-weight:600;color:var(--text);border-left:5px solid var(--blue);text-align:left}
+.btn-action{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border:none;padding:16px 48px;font-size:1.2rem;font-weight:700;border-radius:30px;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:18px;transition:all 0.3s;display:inline-block;letter-spacing:0.5px}
+.btn-action:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,0.3)}
+.btn-success{background:linear-gradient(135deg,var(--success),var(--success-dark));color:white;border:none;padding:16px 42px;font-size:1.15rem;font-weight:700;border-radius:30px;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:18px;transition:all 0.3s;display:inline-block}
+.btn-success:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,197,94,0.3)}
+#finalScreen{padding:30px 20px;overflow-y:auto}
+.final-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.final-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(168,85,247,0.75) 0%,rgba(6,182,212,0.8) 100%);z-index:1}
+.final-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
+.certificate{background:rgba(255,255,255,0.95);border-radius:var(--radius);padding:30px;max-width:500px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.certificate::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--success),var(--blue))}
+.cert-trophy-img{width:100%;max-width:350px;border-radius:var(--radius-sm);margin:10px auto 15px;display:block;height:auto;max-height:180px;object-fit:contain;background:transparent}
+.cert-title{font-size:1.4rem;font-weight:800;color:var(--primary);margin-bottom:4px}
+.cert-subtitle{color:var(--text-light);font-size:0.95rem;margin-bottom:12px}
+.cert-score{font-size:2.8rem;font-weight:800;color:var(--primary);margin:8px 0}
+.cert-stars{font-size:2.2rem;margin:8px 0}
+.cert-message{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:12px}
+.cert-name{margin:12px 0}
+.cert-name label{display:block;font-size:0.88rem;color:var(--text-light);margin-bottom:5px}
+.cert-name input{border:2px solid #d0d0e0;padding:10px 15px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:1rem;text-align:center;width:250px;max-width:100%;font-weight:600;background:rgba(255,255,255,0.7)}
+.cert-name input:focus{outline:none;border-color:var(--primary)}
+.final-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.final-btn{padding:14px 30px;border-radius:30px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;border:none;transition:all 0.3s;display:inline-block}
+.final-btn.primary{background:var(--primary);color:white}
+.final-btn.secondary{background:white;color:var(--primary);border:2px solid var(--primary)}
+.final-btn:hover{transform:translateY(-2px)}
+.result-mascot{width:80px;height:80px;border-radius:50%;object-fit:contain;border:3px solid var(--primary);background:transparent;box-shadow:var(--shadow-sm)}
+.star-earned{display:inline-block;animation:starPop 0.5s ease}
+@keyframes starPop{0%{transform:scale(0) rotate(-180deg);opacity:0}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100;overflow:hidden}
+.confetti-piece{position:absolute;width:10px;height:10px;top:-10px;animation:confettiFall 3s linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@media(max-width:600px){.modules-grid{grid-template-columns:repeat(2,1fr);gap:10px}.module-card{padding:14px 8px}.module-icon{font-size:1.5rem}.module-name{font-size:0.7rem}.question-card-body{padding:24px 18px}.options-grid{grid-template-columns:1fr 1fr;gap:10px}.option-btn{padding:14px 12px;font-size:1.15rem}.question-text{font-size:1.3rem}.word-chip{font-size:1.15rem;padding:12px 16px}.mascot-img{width:50px;height:50px}.start-mascot{width:140px;height:140px}.speech-bubble{max-width:calc(100% - 65px)}.game-header{flex-direction:column;align-items:flex-start}.start-footer{flex-wrap:wrap;justify-content:center}.map-illustration{max-height:200px}.mascot-area{gap:8px}.speech-bubble{padding:10px 12px}.build-area{min-height:70px;padding:14px}}
+</style>
+</head>
+<body>
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/1b397cc1f-3cac-4496-aced-7be666cbeda2.png" alt="Fortnite Island" class="global-bg">
+<div class="global-overlay"></div>
+<div class="floating-decorations" id="floatingDecorations"></div>
+
+<div class="screen active" id="startScreen">
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/1b397cc1f-3cac-4496-aced-7be666cbeda2.png" alt="Fortnite" class="start-bg">
+<div class="start-overlay"></div>
+<div class="start-content">
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/10d2e6ca5-b0d7-4179-a5bc-5a8eed893a3a.png" alt="Cosmic Voyager" class="start-mascot">
+<div class="start-alex-speech">Victory Royale awaits! 🏆 Let's master English grammar!</div>
+<h1 class="start-title"><span class="hero-name">Fortnite</span><br>Grammar Quest!</h1>
+<p class="start-subtitle">Spotlight 9 — Помоги выжить в шторме грамматики!</p>
+<button class="start-btn" id="startBtn">Start Quest!</button>
+<div class="start-footer">
+<span class="grammar-bubble green">tenses</span><span class="grammar-bubble blue">conditionals</span><span class="grammar-bubble red">passive</span><span class="grammar-bubble">modals</span><span class="grammar-bubble">reported</span>
+</div>
+</div>
+</div>
+
+<div class="screen" id="mapScreen">
+<div class="map-content">
+<div class="map-header">
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/10d2e6ca5-b0d7-4179-a5bc-5a8eed893a3a.png" alt="Hero" style="width:38px;height:38px;border-radius:50%;border:2px solid var(--primary);object-fit:contain;background:transparent;">
+<h2 class="map-title">Карта острова</h2>
+</div>
+<p class="map-subtitle">Пройди все зоны и стань королём грамматики!</p>
+</div>
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/1b397cc1f-3cac-4496-aced-7be666cbeda2.png" alt="Fortnite Map" class="map-illustration">
+<div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+<p class="progress-text" id="progressText">0 / 10 модулей пройдено</p>
+<div class="modules-grid" id="modulesGrid"></div>
+</div>
+</div>
+
+<div class="screen" id="gameScreen">
+<div class="game-content">
+<div class="game-header">
+<button class="back-btn" id="backBtn">← Назад</button>
+<div class="score-display">
+<div class="score-item">⭐ <span id="gameScore">0</span></div>
+<div class="score-item">📝 <span id="gameProgress">1/10</span></div>
+</div>
+</div>
+<div class="game-area" id="gameArea"></div>
+</div>
+</div>
+
+<div class="screen" id="finalScreen">
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/1b397cc1f-3cac-4496-aced-7be666cbeda2.png" alt="Background" class="final-bg">
+<div class="final-overlay"></div>
+<div class="final-content">
+<div class="certificate">
+<img src="https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/10d2e6ca5-b0d7-4179-a5bc-5a8eed893a3a.png" alt="Celebration" class="cert-trophy-img">
+<h2 class="cert-title">🏆 Victory Royale — Grammar Master!</h2>
+<p class="cert-subtitle">Spotlight 9 — Grammar Quest</p>
+<div class="cert-score" id="finalScore">0%</div>
+<div class="cert-stars" id="finalStars"></div>
+<p class="cert-message" id="finalMessage"></p>
+<div class="cert-name">
+<label>Твоё имя / Your name:</label>
+<input type="text" id="certNameInput" placeholder="Введи своё имя" maxlength="30">
+</div>
+<div class="final-btns">
+<button class="final-btn primary" id="playAgainBtn">🔄 Play Again!</button>
+<button class="final-btn secondary" id="finalMapBtn">🗺️ К карте</button>
+</div>
+</div>
+</div>
+</div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+let audioCtx=null;
+function getAudioContext(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function playCorrectSound(){try{const c=getAudioContext(),n=c.currentTime;[523.25,659.25,783.99,1046.50].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,n+i*0.12);g.gain.setValueAtTime(0,n+i*0.12);g.gain.linearRampToValueAtTime(0.25,n+i*0.12+0.05);g.gain.exponentialRampToValueAtTime(0.001,n+i*0.12+0.5);o.connect(g);g.connect(c.destination);o.start(n+i*0.12);o.stop(n+i*0.12+0.5);});const s=c.createOscillator(),sg=c.createGain();s.type='triangle';s.frequency.setValueAtTime(1568,n+0.48);sg.gain.setValueAtTime(0,n+0.48);sg.gain.linearRampToValueAtTime(0.15,n+0.50);sg.gain.exponentialRampToValueAtTime(0.001,n+0.9);s.connect(sg);sg.connect(c.destination);s.start(n+0.48);s.stop(n+0.9);}catch(e){}}
+function playWrongSound(){try{const c=getAudioContext(),n=c.currentTime;[{f:220,t:0},{f:175,t:0.2}].forEach(({f,t})=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(f,n+t);g.gain.setValueAtTime(0,n+t);g.gain.linearRampToValueAtTime(0.12,n+t+0.02);g.gain.linearRampToValueAtTime(0,n+t+0.25);o.connect(g);g.connect(c.destination);o.start(n+t);o.stop(n+t+0.25);});}catch(e){}}
+function playFanfareSound(){try{const c=getAudioContext(),n=c.currentTime;const m=[523.25,523.25,523.25,659.25,783.99,659.25,783.99,1046.50],d=[0.15,0.15,0.15,0.3,0.15,0.15,0.15,0.6];let t=n;m.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.03);g.gain.exponentialRampToValueAtTime(0.001,t+d[i]);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d[i]+0.05);t+=d[i];});}catch(e){}}
+
+const grammarRules={
+presentTenses:{rule:"Present Simple — факты, привычки | Present Continuous — сейчас | Present Perfect — результат к настоящему",formula:"Simple: V/V+s | Continuous: am/is/are + V-ing | Perfect: have/has + V3"},
+infinitiveGerund:{rule:"Infinitive (to V) — цель, после adj | Gerund (V-ing) — после глаголов like/enjoy/finish",formula:"to + V | V-ing"},
+pastTenses:{rule:"Past Simple — завершённые действия | Past Continuous — процесс в прошлом | Past Perfect — предпрошедшее",formula:"Simple: V2 | Continuous: was/were + V-ing | Perfect: had + V3"},
+futureTenses:{rule:"will — предсказание/решение | be going to — план | Present Continuous — договорённость",formula:"will + V | am/is/are + going to + V"},
+timeClauses:{rule:"Time clauses: when/as soon as/until + Present | Clauses of purpose: so that/in order to",formula:"when/until/as soon as + Present | so that + can/will"},
+comparatives:{rule:"Comparative: -er/more + than | Superlative: the -est/most",formula:"short: -er/-est | long: more/most"},
+passiveVoice:{rule:"Passive Voice: действие на подлежащее",formula:"am/is/are/was/were + V3"},
+conditionals:{rule:"Zero: If + Present, Present | First: If + Present, will | Second: If + Past, would | Third: If + Past Perfect, would have",formula:"0: If + V, V | 1st: If + V, will | 2nd: If + V2, would | 3rd: If + had V3, would have"},
+modals:{rule:"Modals: can/could, must, should, may, might, needn't, ought to",formula:"modal + V (без to)"},
+reportedSpeech:{rule:"Reported Speech: сдвиг времён назад",formula:"Present → Past | Past → Past Perfect | will → would"}
+};
+const IMG={
+bg:"https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/1b397cc1f-3cac-4496-aced-7be666cbeda2.png",
+hero:"https://image.qwenlm.ai/public_source/26208242-fd6d-4309-a947-e10d32e3dbb1/10d2e6ca5-b0d7-4179-a5bc-5a8eed893a3a.png"
+};
+const modules=[
+{id:0,name:"1",icon:"🎉",subtitle:"Celebrations",topic:"Present Tenses",color:"#22c55e"},
+{id:1,name:"2",icon:"🏠",subtitle:"Life & Living",topic:"Infinitive / -ing forms",color:"#f59e0b"},
+{id:2,name:"3",icon:"👁️",subtitle:"See It To Believe It",topic:"Past tenses",color:"#ef4444"},
+{id:3,name:"4",icon:"💻",subtitle:"Technology",topic:"Future tenses",color:"#0ea5e9"},
+{id:4,name:"5",icon:"🍎",subtitle:"Food & Health",topic:"Time clauses / Result / Purpose",color:"#8b5cf6"},
+{id:5,name:"6",icon:"🏘️",subtitle:"Town & Community",topic:"Comparatives & Superlatives",color:"#ec4899"},
+{id:6,name:"7",icon:"🛡️",subtitle:"Staying Safe",topic:"Passive Voice",color:"#14b8a6"},
+{id:7,name:"8",icon:"🏔️",subtitle:"Challenges",topic:"Conditionals 0-3 / Wishes",color:"#f97316"},
+{id:8,name:"9",icon:"⚡",subtitle:"Rules & Advice",topic:"Modals",color:"#6366f1"},
+{id:9,name:"10",icon:"📢",subtitle:"Communication",topic:"Reported Speech",color:"#84cc16"}
+];
+
+const questionsDB={
+mod0:[
+{type:"quiz",q:"People ___ New Year all over the world.",options:["celebrate","are celebrating","have celebrated","celebrated"],answer:0,rule:grammarRules.presentTenses,ruleText:"✅ факт/традиция → Present Simple → celebrate"},
+{type:"quiz",q:"Listen! The choir ___ a beautiful song.",options:["sings","is singing","has sung","sang"],answer:1,rule:grammarRules.presentTenses,ruleText:"✅ Listen! → сейчас → is singing"},
+{type:"quiz",q:"We ___ the Christmas tree already.",options:["decorate","are decorating","have decorated","decorated"],answer:2,rule:grammarRules.presentTenses,ruleText:"✅ already → Present Perfect → have decorated"},
+{type:"quiz",q:"Children ___ fireworks for centuries.",options:["watch","are watching","have watched","watched"],answer:2,rule:grammarRules.presentTenses,ruleText:"✅ for centuries → Present Perfect → have watched"},
+{type:"quiz",q:"The sun ___ in the east every morning.",options:["rises","is rising","has risen","rose"],answer:0,rule:grammarRules.presentTenses,ruleText:"✅ факт → Present Simple → rises"},
+{type:"quiz",q:"Be quiet! The baby ___.",options:["sleeps","is sleeping","has slept","slept"],answer:1,rule:grammarRules.presentTenses,ruleText:"✅ Be quiet! → сейчас → is sleeping"},
+{type:"quiz",q:"She ___ to Paris three times this year.",options:["goes","is going","has been","went"],answer:2,rule:grammarRules.presentTenses,ruleText:"✅ опыт → Present Perfect → has been"},
+{type:"quiz",q:"I ___ for you for two hours! Where are you?",options:["wait","am waiting","have been waiting","waited"],answer:2,rule:grammarRules.presentTenses,ruleText:"✅ for two hours → Present Perfect Continuous"},
+{type:"quiz",q:"My grandmother usually ___ cookies for holidays.",options:["bakes","is baking","has baked","baked"],answer:0,rule:grammarRules.presentTenses,ruleText:"✅ usually → Present Simple → bakes"},
+{type:"quiz",q:"Look! The dancers ___ on stage right now.",options:["perform","are performing","have performed","performed"],answer:1,rule:grammarRules.presentTenses,ruleText:"✅ right now → Present Continuous → are performing"}
+],
+mod1:[
+{type:"quiz",q:"I want ___ a healthy lifestyle.",options:["live","to live","living","lived"],answer:1,rule:grammarRules.infinitiveGerund,ruleText:"✅ want + to V → to live"},
+{type:"quiz",q:"She enjoys ___ in the countryside.",options:["live","to live","living","lived"],answer:2,rule:grammarRules.infinitiveGerund,ruleText:"✅ enjoy + V-ing → living"},
+{type:"quiz",q:"He decided ___ to a new city.",options:["move","to move","moving","moved"],answer:1,rule:grammarRules.infinitiveGerund,ruleText:"✅ decide + to V → to move"},
+{type:"quiz",q:"They finished ___ their new apartment.",options:["paint","to paint","painting","painted"],answer:2,rule:grammarRules.infinitiveGerund,ruleText:"✅ finish + V-ing → painting"},
+{type:"quiz",q:"It's important ___ enough sleep.",options:["get","to get","getting","got"],answer:1,rule:grammarRules.infinitiveGerund,ruleText:"✅ important + to V → to get"},
+{type:"quiz",q:"She avoids ___ junk food.",options:["eat","to eat","eating","ate"],answer:2,rule:grammarRules.infinitiveGerund,ruleText:"✅ avoid + V-ing → eating"},
+{type:"quiz",q:"He promised ___ help his neighbours.",options:["to","-","for","at"],answer:0,rule:grammarRules.infinitiveGerund,ruleText:"✅ promise + to V → to help"},
+{type:"quiz",q:"I can't stand ___ in small flats.",options:["to live","living","live","lived"],answer:1,rule:grammarRules.infinitiveGerund,ruleText:"✅ can't stand + V-ing → living"},
+{type:"quiz",q:"She agreed ___ share the housework.",options:["to","-","for","at"],answer:0,rule:grammarRules.infinitiveGerund,ruleText:"✅ agree + to V → to share"},
+{type:"quiz",q:"He suggested ___ to the park.",options:["go","to go","going","went"],answer:2,rule:grammarRules.infinitiveGerund,ruleText:"✅ suggest + V-ing → going"}
+],
+mod2:[
+{type:"quiz",q:"We ___ the Northern Lights last winter.",options:["see","saw","were seeing","had seen"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ last winter → Past Simple → saw"},
+{type:"quiz",q:"While I ___, the sun set beautifully.",options:["walked","was walking","had walked","walk"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ While → Past Continuous → was walking"},
+{type:"quiz",q:"She ___ already left when we arrived.",options:["has","had","was","did"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ when we arrived → Past Perfect → had left"},
+{type:"quiz",q:"They ___ for hours before they found the path.",options:["searched","were searching","had been searching","search"],answer:2,rule:grammarRules.pastTenses,ruleText:"✅ before they found → Past Perfect Continuous"},
+{type:"quiz",q:"He ___ when the earthquake struck.",options:["cooked","was cooking","had cooked","cooks"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ when struck → Past Continuous → was cooking"},
+{type:"quiz",q:"By the time we arrived, the show ___.",options:["started","was starting","had started","starts"],answer:2,rule:grammarRules.pastTenses,ruleText:"✅ By the time → Past Perfect → had started"},
+{type:"quiz",q:"She ___ already visited 30 countries by age 25.",options:["has","had","was","did"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ by age 25 → Past Perfect → had visited"},
+{type:"quiz",q:"While we ___, it started raining heavily.",options:["hiked","were hiking","had hiked","hike"],answer:1,rule:grammarRules.pastTenses,ruleText:"✅ While → Past Continuous → were hiking"},
+{type:"quiz",q:"He ___ the book before the film came out.",options:["read","was reading","had read","reads"],answer:2,rule:grammarRules.pastTenses,ruleText:"✅ before → Past Perfect → had read"},
+{type:"quiz",q:"The team ___ for 3 hours when they finally found the cave.",options:["searched","were searching","had been searching","search"],answer:2,rule:grammarRules.pastTenses,ruleText:"✅ for 3 hours → Past Perfect Continuous"}
+],
+mod3:[
+{type:"quiz",q:"I think artificial intelligence ___ change the world.",options:["will","is going to","is","going to"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ I think → will (предсказание)"},
+{type:"quiz",q:"We ___ meeting at the café at 3 PM.",options:["will","are going to","are","going to"],answer:2,rule:grammarRules.futureTenses,ruleText:"✅ договорённость → Present Continuous → are meeting"},
+{type:"quiz",q:"Look at those dark clouds! It ___ rain.",options:["will","is going to","is","going to"],answer:1,rule:grammarRules.futureTenses,ruleText:"✅ очевидное → is going to"},
+{type:"quiz",q:"I promise I ___ not tell anyone your secret.",options:["will","am going to","am","going to"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ обещание → will"},
+{type:"quiz",q:"She ___ start a new job next month.",options:["will","is going to","is","going to"],answer:1,rule:grammarRules.futureTenses,ruleText:"✅ план → is going to"},
+{type:"quiz",q:"By 2050, scientists ___ found a cure for many diseases.",options:["will have","will","are going to","are"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ By 2050 → Future Perfect → will have found"},
+{type:"quiz",q:"Don't worry, I ___ help you with your homework.",options:["will","am going to","am","going to"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ спонтанное решение → will"},
+{type:"quiz",q:"They ___ flying to London tomorrow morning.",options:["will","are","are going to","going to"],answer:1,rule:grammarRules.futureTenses,ruleText:"✅ договорённость → are flying"},
+{type:"quiz",q:"I believe renewable energy ___ replace fossil fuels.",options:["will","is going to","is","going to"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ I believe → will (предсказание)"},
+{type:"quiz",q:"He ___ already graduated by the time he turns 22.",options:["will have","will","is going to","is"],answer:0,rule:grammarRules.futureTenses,ruleText:"✅ by the time → Future Perfect → will have graduated"}
+],
+mod4:[
+{type:"quiz",q:"I'll call you ___ I arrive at the restaurant.",options:["as soon as","so that","in order to","because"],answer:0,rule:grammarRules.timeClauses,ruleText:"✅ as soon as + Present → as soon as I arrive"},
+{type:"quiz",q:"He exercises every day ___ he can stay healthy.",options:["when","so that","until","as soon as"],answer:1,rule:grammarRules.timeClauses,ruleText:"✅ so that + can → цель"},
+{type:"quiz",q:"Wait here ___ the doctor is ready.",options:["when","so that","until","as soon as"],answer:2,rule:grammarRules.timeClauses,ruleText:"✅ until + Present → until the doctor is ready"},
+{type:"quiz",q:"She eats vegetables ___ to stay fit.",options:["so that","in order","when","until"],answer:1,rule:grammarRules.timeClauses,ruleText:"✅ in order + to V → цель"},
+{type:"quiz",q:"___ you finish your meal, let's go for a walk.",options:["As soon as","So that","In order to","Because"],answer:0,rule:grammarRules.timeClauses,ruleText:"✅ As soon as + Present → As soon as you finish"},
+{type:"quiz",q:"He saves money ___ he can buy a house.",options:["when","so that","until","as soon as"],answer:1,rule:grammarRules.timeClauses,ruleText:"✅ so that + can → цель"},
+{type:"quiz",q:"Don't leave ___ everyone has arrived.",options:["when","so that","until","as soon as"],answer:2,rule:grammarRules.timeClauses,ruleText:"✅ until + Present → until everyone has arrived"},
+{type:"quiz",q:"She drinks water ___ to avoid dehydration.",options:["so that","in order","when","until"],answer:1,rule:grammarRules.timeClauses,ruleText:"✅ in order + to V → цель"},
+{type:"quiz",q:"___ the sun sets, the temperature drops.",options:["When","So that","Until","As soon as"],answer:0,rule:grammarRules.timeClauses,ruleText:"✅ When + Present → When the sun sets"},
+{type:"quiz",q:"I'll share the recipe ___ you can cook it too.",options:["when","so that","until","as soon as"],answer:1,rule:grammarRules.timeClauses,ruleText:"✅ so that + can → цель"}
+],
+mod5:[
+{type:"quiz",q:"This neighbourhood is ___ than that one.",options:["peaceful","more peaceful","most peaceful","peacefuller"],answer:1,rule:grammarRules.comparatives,ruleText:"✅ peaceful → more peaceful"},
+{type:"quiz",q:"She is the ___ student in our class.",options:["good","better","best","most good"],answer:2,rule:grammarRules.comparatives,ruleText:"✅ good → best"},
+{type:"quiz",q:"This town is ___ than ours.",options:["large","larger","largest","more large"],answer:1,rule:grammarRules.comparatives,ruleText:"✅ large → larger"},
+{type:"quiz",q:"It was the ___ day of my life.",options:["happy","happier","happiest","most happy"],answer:2,rule:grammarRules.comparatives,ruleText:"✅ happy → happiest"},
+{type:"quiz",q:"His English is ___ than mine.",options:["fluent","more fluent","most fluent","fluenter"],answer:1,rule:grammarRules.comparatives,ruleText:"✅ fluent → more fluent"},
+{type:"quiz",q:"This is the ___ museum in the city.",options:["popular","more popular","most popular","popularer"],answer:2,rule:grammarRules.comparatives,ruleText:"✅ popular → most popular"},
+{type:"quiz",q:"The weather today is ___ than yesterday.",options:["bad","worse","worst","more bad"],answer:1,rule:grammarRules.comparatives,ruleText:"✅ bad → worse"},
+{type:"quiz",q:"He is the ___ runner in the team.",options:["fast","faster","fastest","more fast"],answer:2,rule:grammarRules.comparatives,ruleText:"✅ fast → fastest"},
+{type:"quiz",q:"This book is ___ than the other one.",options:["interesting","more interesting","most interesting","interestinger"],answer:1,rule:grammarRules.comparatives,ruleText:"✅ interesting → more interesting"},
+{type:"quiz",q:"That was the ___ concert I've ever attended.",options:["amazing","more amazing","most amazing","amazingest"],answer:2,rule:grammarRules.comparatives,ruleText:"✅ amazing → most amazing"}
+],
+mod6:[
+{type:"quiz",q:"The new library ___ by the city council last year.",options:["was built","is built","built","was building"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ last year → Past Simple Passive → was built"},
+{type:"quiz",q:"Recycling bins ___ in every neighbourhood.",options:["are placed","place","are placing","were placed"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ факт → Present Simple Passive → are placed"},
+{type:"quiz",q:"The fire ___ by the firefighters in an hour.",options:["put out","was put out","is putting out","was putting out"],answer:1,rule:grammarRules.passiveVoice,ruleText:"✅ действие на подлежащее → was put out"},
+{type:"quiz",q:"Many accidents ___ caused by careless driving.",options:["were","was","are","have been"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ Many accidents → are caused"},
+{type:"quiz",q:"The old bridge ___ replaced last month.",options:["is","was","has","were"],answer:1,rule:grammarRules.passiveVoice,ruleText:"✅ last month → Past Simple Passive → was replaced"},
+{type:"quiz",q:"Emergency services ___ by everyone in the community.",options:["is appreciated","are appreciated","was appreciated","were appreciated"],answer:1,rule:grammarRules.passiveVoice,ruleText:"✅ services → are appreciated"},
+{type:"quiz",q:"The warning signs ___ before the storm arrived.",options:["were put up","are put up","put up","were putting up"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ before → Past Perfect Passive → had been put up"},
+{type:"quiz",q:"First aid courses ___ offered at the community centre.",options:["are","is","was","were"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ факт → Present Simple Passive → are offered"},
+{type:"quiz",q:"The area ___ surrounded by a security fence.",options:["is","are","was","were"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ The area → is surrounded"},
+{type:"quiz",q:"All the necessary equipment ___ collected by volunteers.",options:["was","were","is","are"],answer:0,rule:grammarRules.passiveVoice,ruleText:"✅ equipment (неисч.) → was collected"}
+],
+mod7:[
+{type:"quiz",q:"If you mix red and blue, you ___ purple.",options:["get","will get","would get","got"],answer:0,rule:grammarRules.conditionals,ruleText:"✅ Zero Conditional: If + Present, Present"},
+{type:"quiz",q:"If it rains tomorrow, we ___ stay at home.",options:["will","would","would have","had"],answer:0,rule:grammarRules.conditionals,ruleText:"✅ First Conditional: If + Present, will"},
+{type:"quiz",q:"If I had more free time, I ___ travel more.",options:["will","would","would have","had"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ Second Conditional: If + Past, would"},
+{type:"quiz",q:"If I ___ studied harder, I would have passed the exam.",options:["have","had","would","did"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ Third Conditional: If + Past Perfect, would have"},
+{type:"quiz",q:"I wish I ___ speak more languages.",options:["can","could","will","would"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ I wish + could → нереальное настоящее"},
+{type:"quiz",q:"If you heat water to 100°C, it ___.",options:["boils","will boil","would boil","boiled"],answer:0,rule:grammarRules.conditionals,ruleText:"✅ Zero Conditional: If + Present, Present"},
+{type:"quiz",q:"If I were you, I ___ apologise.",options:["will","would","would have","had"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ Second Conditional: If I were you, I would"},
+{type:"quiz",q:"If we ___ the map earlier, we wouldn't have got lost.",options:["checked","had checked","check","would check"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ Third Conditional: If + had checked, wouldn't have got"},
+{type:"quiz",q:"I wish I ___ taller.",options:["am","were","will","would be"],answer:1,rule:grammarRules.conditionals,ruleText:"✅ I wish + were → нереальное настоящее"},
+{type:"quiz",q:"If you study regularly, you ___ good results.",options:["will get","would get","would have got","got"],answer:0,rule:grammarRules.conditionals,ruleText:"✅ First Conditional: If + Present, will get"}
+],
+mod8:[
+{type:"quiz",q:"You ___ wear a seatbelt. It's the law.",options:["must","can","may","might"],answer:0,rule:grammarRules.modals,ruleText:"✅ must — обязанность/закон"},
+{type:"quiz",q:"You ___ eat more vegetables. It's good for you.",options:["should","must","can","may"],answer:0,rule:grammarRules.modals,ruleText:"✅ should — совет"},
+{type:"quiz",q:"She ___ speak three languages fluently.",options:["can","must","should","may"],answer:0,rule:grammarRules.modals,ruleText:"✅ can — способность"},
+{type:"quiz",q:"You ___ check the weather forecast before hiking.",options:["ought to","can","may","might"],answer:0,rule:grammarRules.modals,ruleText:"✅ ought to — совет (как should)"},
+{type:"quiz",q:"___ I borrow your pen, please?",options:["May","Must","Should","Need to"],answer:0,rule:grammarRules.modals,ruleText:"✅ May — вежливая просьба"},
+{type:"quiz",q:"You ___ bring an umbrella. I've got a spare one.",options:["needn't","mustn't","can't","shouldn't"],answer:0,rule:grammarRules.modals,ruleText:"✅ needn't — не обязательно"},
+{type:"quiz",q:"He ___ be at home. His car is in the driveway.",options:["must","can","may","should"],answer:0,rule:grammarRules.modals,ruleText:"✅ must — логический вывод"},
+{type:"quiz",q:"You ___ swim here. It's dangerous.",options:["can't","mustn't","needn't","shouldn't"],answer:1,rule:grammarRules.modals,ruleText:"✅ mustn't — строгий запрет"},
+{type:"quiz",q:"They ___ arrive soon. The train is usually on time.",options:["might","must","should","can"],answer:2,rule:grammarRules.modals,ruleText:"✅ should — вероятность/ожидание"},
+{type:"quiz",q:"You ___ touch the wire. It's live!",options:["mustn't","needn't","can't","shouldn't"],answer:0,rule:grammarRules.modals,ruleText:"✅ mustn't — строгий запрет"}
+],
+mod9:[
+{type:"quiz",q:'"I will help you," she said. → She said she ___ help me.',options:["will","would","can","can't"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ will → would (сдвиг назад)"},
+{type:"quiz",q:'"I am learning English," he said. → He said he ___ learning English.',options:["is","was","has been","were"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ am → was (сдвиг назад)"},
+{type:"quiz",q:'"I have finished," she said. → She said she ___ finished.',options:["has","had","have","was"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ have → had (сдвиг назад)"},
+{type:"quiz",q:'"I can swim," he said. → He said he ___ swim.',options:["can","could","will","would"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ can → could (сдвиг назад)"},
+{type:"quiz",q:'"I saw the film yesterday," she said. → She said she ___ the film the day before.',options:["saw","had seen","has seen","sees"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ Past Simple → Past Perfect → had seen"},
+{type:"quiz",q:'"I am going to travel," he said. → He said he ___ going to travel.',options:["is","was","has been","were"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ am → was (сдвиг назад)"},
+{type:"quiz",q:'"I must go now," she said. → She said she ___ go then.',options:["must","had to","should","has to"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ must → had to (сдвиг назад)"},
+{type:"quiz",q:'"I will be there tomorrow," he said. → He said he ___ be there the next day.',options:["will","would","can","shall"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ will → would, tomorrow → the next day"},
+{type:"quiz",q:'"We are waiting for the bus," they said. → They said they ___ waiting for the bus.',options:["are","were","have been","had been"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ are → were (сдвиг назад)"},
+{type:"quiz",q:'"I have already eaten," she said. → She said she ___ already eaten.',options:["has","had","have","was"],answer:1,rule:grammarRules.reportedSpeech,ruleText:"✅ have → had (сдвиг назад)"}
+]
+};
+
+let gameState={currentScreen:'start',completedModules:[],currentModule:null,currentQuestion:0,score:0,totalScore:0,moduleScores:{}};
+let currentDisplayQ=null;
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');gameState.currentScreen=id;window.scrollTo(0,0);}
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function updateProgressBar(){const pct=(gameState.completedModules.length/modules.length)*100;document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=gameState.completedModules.length+' / '+modules.length+' модулей пройдено';}
+
+function createFloatingDecorations(){const c=document.getElementById('floatingDecorations');['🏗️','⭐','🔨','','🛡️','','','','🎯','','',''].forEach((e,i)=>{const el=document.createElement('div');el.className='float-item';el.textContent=e;el.style.left=Math.random()*100+'%';el.style.animationDelay=Math.random()*22+'s';el.style.animationDuration=(18+Math.random()*14)+'s';el.style.fontSize=(1.2+Math.random()*1.5)+'rem';c.appendChild(el);});}
+
+function launchConfetti(n){const c=document.getElementById('confettiContainer');const cl=['#a855f7','#06b6d4','#22c55e','#ec4899','#8b5cf6','#f97316','#fbbf24'];for(let i=0;i<n;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.backgroundColor=cl[Math.floor(Math.random()*cl.length)];p.style.animationDelay=Math.random()*1.5+'s';p.style.borderRadius=Math.random()>0.5?'50%':'2px';p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';c.appendChild(p);}setTimeout(()=>{while(c.firstChild)c.removeChild(c.firstChild);},4000);}
+function launchMiniConfetti(){launchConfetti(25);}
+
+const heroPhrases={
+welcome:[{en:"Victory Royale awaits! 🏆",ru:"Победа ждёт!"},{en:"Let's build grammar skills! 🔨",ru:"Давай строить навыки!"},{en:"Time to drop in! 🪂",ru:"Время десантироваться!"},{en:"The Storm is coming! ⚡",ru:"Шторм приближается!"}],
+correct:[{en:"Victory! 🏆",ru:"Победа!"},{en:"GG! Well played! 👑",ru:"Отличная игра!"},{en:"You're the best! ⭐",ru:"Ты лучший!"},{en:"Legendary! 🎉",ru:"Легендарно!"},{en:"Great job! 🔨",ru:"Отличная работа!"},{en:"Top player! 💛",ru:"Топ игрок!"}],
+wrong:[{en:"Not quite... 🤔",ru:"Не совсем..."},{en:"Try again, buddy! 💪",ru:"Попробуй ещё!"},{en:"Almost! Keep building! 🔨",ru:"Почти! Продолжай!"},{en:"The Storm is waiting... ⚡",ru:"Шторм ждёт..."},{en:"Don't give up! ⭐",ru:"Не сдавайся!"}],
+hint:[{en:"Check the clues! 🔍",ru:"Проверь подсказки!"},{en:"Think like a pro! 🧠",ru:"Думай как профи!"},{en:"Remember the rule! 📚",ru:"Запомни правило!"},{en:"You can do it! ",ru:"Ты справишься!"}]
+};
+function getRandomPhrase(cat){const p=heroPhrases[cat];return p[Math.floor(Math.random()*p.length)];}
+
+function renderModuleMap(){
+const grid=document.getElementById('modulesGrid');grid.innerHTML='';
+modules.forEach((mod)=>{
+const card=document.createElement('div');card.className='module-card';
+const done=gameState.completedModules.includes(mod.id);
+if(done)card.classList.add('completed');
+card.innerHTML=`<span class="module-badge">${done?'✅':''}</span><div class="module-icon">${mod.icon}</div><div class="module-name">${mod.name}<br><small>${mod.subtitle}</small></div><div class="module-topic" style="color:${mod.color}">${mod.topic}</div>`;
+card.style.cursor='pointer';
+card.addEventListener('click',function(){startModule(mod.id);});
+grid.appendChild(card);
+});
+updateProgressBar();
+}
+
+function startModule(id){
+gameState.currentModule=id;
+gameState.currentQuestion=0;
+gameState.score=0;
+gameState.moduleScores[id]=0;
+renderQuestion();
+showScreen('gameScreen');
+document.getElementById('gameScore').textContent='0';
+}
+
+let buildState={selectedWords:[],wordBankWords:[]};
+
+function renderQuestion(){
+const mod=modules[gameState.currentModule];
+const qList=questionsDB['mod'+gameState.currentModule];
+const qi=gameState.currentQuestion;
+if(!qList||qi>=qList.length){finishModule();return;}
+const q=qList[qi];
+document.getElementById('gameProgress').textContent=(qi+1)+'/'+qList.length;
+const ga=document.getElementById('gameArea');
+const ph=getRandomPhrase(qi===0?'welcome':'hint');
+
+let displayQ={...q};
+if(displayQ.options){
+const correctText=displayQ.options[displayQ.answer];
+displayQ.options=shuffleArray(displayQ.options);
+displayQ.answer=displayQ.options.indexOf(correctText);
+}
+currentDisplayQ=displayQ;
+
+let h=`<div class="module-game-header"><h3>${mod.icon} Module ${mod.name} — ${mod.subtitle}</h3><div class="topic-label" style="color:${mod.color}">${mod.topic}</div></div><div class="mascot-area"><img src="${IMG.hero}" alt="Hero" class="mascot-img"><div class="speech-bubble"><div class="speech-text">${ph.en}</div><div class="speech-translation">${ph.ru}</div></div></div>`;
+if(displayQ.type==='quiz'||displayQ.type==='can'||displayQ.type==='there'||displayQ.type==='article'||displayQ.type==='imperative'||displayQ.type==='vs'||displayQ.type==='quantifiers'||displayQ.type==='past'||displayQ.type==='future'){
+let typeName='type-quiz';
+let visualHTML='';
+let qText=displayQ.q;
+if(displayQ.type==='there')visualHTML=`<div class="can-image">${displayQ.visual||''}</div>`;
+else if(displayQ.type==='can')visualHTML=`<div class="can-image">${displayQ.emoji||''}</div>`;
+else if(displayQ.type==='article')typeName='type-article';
+else if(displayQ.type==='imperative')typeName='type-imperative';
+else if(displayQ.type==='vs')typeName='type-vs';
+else if(displayQ.type==='quantifiers')typeName='type-quantifiers';
+else if(displayQ.type==='past')typeName='type-past';
+else if(displayQ.type==='future')typeName='type-future';
+if(displayQ.sentence){const parts=displayQ.sentence.split('___');qText=parts.join('<span class="blank">______</span>');}
+h+=`<div class="question-card"><div class="question-card-body"><span class="question-type ${typeName}">${mod.topic}</span>${visualHTML}<div class="question-text">${qText}</div><div class="options-grid" id="optionsGrid">${displayQ.options.map((o,i)=>`<button class="option-btn" data-action="answer" data-idx="${i}">${o}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="btn-action" id="nextBtn" style="display:none;" data-action="next">Дальше →</button></div></div>`;
+}else if(displayQ.type==='build'){
+const sw=shuffleArray(displayQ.words);
+buildState={selectedWords:[],wordBankWords:sw};
+h+=`<div class="question-card"><div class="question-card-body"><span class="question-type type-build">Build the Sentence — ${mod.topic}</span><div class="sentence-structure-hint">Схема: ${displayQ.hint.split(' + ').map(t=>`<span class="structure-tag">${t}</span>`).join(' + ')}</div><div class="build-area build-sentence" id="buildSentence"><span class="build-area-label">Нажимай на слова, чтобы составить предложение</span></div><div class="word-bank" id="wordBank">${sw.map((w,i)=>`<div class="word-chip" data-action="build-word" data-widx="${i}">${w}</div>`).join('')}</div><div class="feedback" id="feedback"></div><button class="btn-success" id="buildCheckBtn" style="display:none;" data-action="check-build">✅ Проверить</button><button class="btn-action" id="nextBtn" style="display:none;" data-action="next">Дальше →</button></div></div>`;
+}
+ga.innerHTML=h;
+}
+
+function showFeedback(ok,ruleText){
+const fb=document.getElementById('feedback');
+const nb=document.getElementById('nextBtn');
+const ph=getRandomPhrase(ok?'correct':'wrong');
+if(ok){
+gameState.score++;
+gameState.totalScore++;
+gameState.moduleScores[gameState.currentModule]=(gameState.moduleScores[gameState.currentModule]||0)+1;
+document.getElementById('gameScore').textContent=gameState.score;
+playCorrectSound();
+launchMiniConfetti();
+}else{
+playWrongSound();
+}
+const rh=ruleText?`<div class="rule-card">💡 ${ruleText}</div>`:'';
+fb.className=`feedback show ${ok?'success':'error'}`;
+fb.innerHTML=`${ok?'✅':'❌'} ${ph.en}<br><span style="font-size:0.9rem;font-weight:600;">${ph.ru}</span>${rh}`;
+if(nb)nb.style.display='inline-block';
+const st=document.querySelector('.speech-text');
+const sr=document.querySelector('.speech-translation');
+if(st)st.textContent=ph.en;
+if(sr)sr.textContent=ph.ru;
+}
+
+function renderBuildWords(q){
+const a=document.getElementById('buildSentence');
+if(!a)return;
+if(buildState.selectedWords.length===0){
+a.innerHTML='<span class="build-area-label">Нажимай на слова, чтобы составить предложение</span>';
+}else{
+a.innerHTML=buildState.selectedWords.map((w,i)=>`<span class="word-chip" data-action="remove-word" data-rmidx="${i}" style="cursor:pointer;">${w}</span>`).join('');
+}
+const cb=document.getElementById('buildCheckBtn');
+if(cb){cb.style.display=buildState.selectedWords.length===q.words.length?'inline-block':'none';}
+}
+
+document.getElementById('gameArea').addEventListener('click',function(e){
+const target=e.target.closest('button, .word-chip');
+if(!target)return;
+const action=target.getAttribute('data-action');
+const q=currentDisplayQ;
+if(!q)return;
+
+if(action==='answer'){
+const sel=parseInt(target.getAttribute('data-idx'));
+const btns=document.querySelectorAll('#optionsGrid .option-btn');
+btns.forEach((b,i)=>{b.style.pointerEvents='none';if(i===q.answer)b.classList.add('correct');if(i===sel&&i!==q.answer)b.classList.add('wrong');});
+showFeedback(sel===q.answer,q.ruleText);
+}
+else if(action==='build-word'){
+const wi=parseInt(target.getAttribute('data-widx'));
+buildState.selectedWords.push(buildState.wordBankWords[wi]);
+target.classList.add('used');
+renderBuildWords(q);
+}
+else if(action==='remove-word'){
+const ri=parseInt(target.getAttribute('data-rmidx'));
+const w2=buildState.selectedWords[ri];
+buildState.selectedWords.splice(ri,1);
+document.querySelectorAll('#wordBank .word-chip').forEach(c=>{if(c.textContent===w2&&c.classList.contains('used')){c.classList.remove('used');}});
+renderBuildWords(q);
+}
+else if(action==='check-build'){
+const ok=buildState.selectedWords.join(' ')===q.correct.join(' ');
+showFeedback(ok,q.rule.rule+'\n'+q.rule.examples.join(', '));
+const nb=document.getElementById('nextBtn');
+if(nb)nb.style.display='inline-block';
+}
+else if(action==='next'){
+gameState.currentQuestion++;
+buildState={selectedWords:[],wordBankWords:[]};
+renderQuestion();
+}
+});
+
+function finishModule(){
+const mid=gameState.currentModule;
+const ql=questionsDB['mod'+mid];
+if(!ql){goToMap();return;}
+const mx=ql.length;
+const sc=gameState.moduleScores[mid]||0;
+const pct=Math.round((sc/mx)*100);
+if(!gameState.completedModules.includes(mid))gameState.completedModules.push(mid);
+if(gameState.completedModules.length>=modules.length){showFinalScreen();return;}
+showScreen('gameScreen');
+const ga=document.getElementById('gameArea');
+const stars=pct>=80?'⭐⭐⭐':pct>=50?'⭐⭐':'⭐';
+const mod=modules[mid];
+ga.innerHTML=`<div class="question-card"><div class="question-card-body" style="text-align:center;"><div style="font-size:2.5rem;margin-bottom:10px;">${mod.icon}</div><h2 style="color:var(--primary);font-size:1.3rem;margin-bottom:5px;">Module ${mod.name} — ${mod.subtitle}</h2><p style="color:var(--text-light);margin-bottom:10px;font-size:0.92rem;">${mod.topic}</p><div style="font-size:2.2rem;font-weight:800;color:var(--primary);margin:10px 0;">${pct}%</div><div style="font-size:1.8rem;margin:8px 0;">${stars}</div><p style="font-weight:700;color:var(--text);">${sc} из ${mx} правильных ответов</p><div class="mascot-area" style="margin-top:16px;justify-content:center;"><img src="${IMG.hero}" alt="Hero" class="result-mascot"><div class="speech-bubble"><div class="speech-text">${pct>=80?'Victory Royale! 🏆':pct>=50?'Good game! 👍':'Keep building! 🔨'}</div><div class="speech-translation">${pct>=80?'Победа!':pct>=50?'Хорошая игра!':'Продолжай строить!'}</div></div></div><button class="btn-action" id="moduleResultBtn" style="margin-top:16px;">🗺️ К карте</button></div></div>`;
+if(pct>=80){launchConfetti(80);playFanfareSound();}
+document.getElementById('moduleResultBtn').addEventListener('click',function(){goToMap();});
+}
+
+function showFinalScreen(){
+const tp=modules.reduce((s,m)=>s+(questionsDB['mod'+m.id]?questionsDB['mod'+m.id].length:0),0);
+const pct=Math.round((gameState.totalScore/tp)*100);
+const stars=pct>=90?'⭐⭐⭐⭐⭐':pct>=70?'⭐⭐⭐⭐':pct>=50?'⭐⭐⭐':pct>=30?'⭐⭐':'⭐';
+const msgs={excellent:{en:"You're a Grammar Champion! 🏆",ru:"Ты — чемпион грамматики!"},great:{en:"Great Victory Royale! 💛",ru:"Отличная победа!"},good:{en:"Good progress! Keep building! ⭐",ru:"Хороший прогресс! Продолжай!"},ok:{en:"Keep trying! You'll win! ⚡",ru:"Продолжай! Ты победишь!"}};
+let msg=pct>=90?msgs.excellent:pct>=70?msgs.great:pct>=50?msgs.good:msgs.ok;
+document.getElementById('finalScore').textContent=pct+'%';
+document.getElementById('finalStars').innerHTML=stars.split('').map((s,i)=>`<span class="star-earned" style="animation-delay:${i*0.15}s">${s}</span>`).join('');
+document.getElementById('finalMessage').innerHTML=`${msg.en}<br><span style="font-size:0.9rem;color:var(--text-light);">${msg.ru}</span>`;
+showScreen('finalScreen');
+launchConfetti(80);
+playFanfareSound();
+}
+
+function goToMap(){renderModuleMap();showScreen('mapScreen');}
+function playAgain(){gameState.completedModules=[];gameState.totalScore=0;gameState.moduleScores={};renderModuleMap();showScreen('mapScreen');}
+
+document.addEventListener('DOMContentLoaded',()=>{
+createFloatingDecorations();
+document.getElementById('startBtn').addEventListener('click',function(){getAudioContext();gameState.completedModules=[];gameState.totalScore=0;gameState.moduleScores={};renderModuleMap();showScreen('mapScreen');});
+document.getElementById('backBtn').addEventListener('click',function(){goToMap();});
+document.getElementById('playAgainBtn').addEventListener('click',function(){playAgain();});
+document.getElementById('finalMapBtn').addEventListener('click',function(){goToMap();});
+});
+</script>
+</body>
+</html>
+
